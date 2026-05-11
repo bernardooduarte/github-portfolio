@@ -1,73 +1,86 @@
-# React + TypeScript + Vite
+# Portfolio GitHub (Material UI + Storybook)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação de portfólio pessoal desenvolvida com React, TypeScript e Vite, usando Material UI para a interface principal e Storybook para documentar e visualizar componentes de forma isolada.
 
-Currently, two official plugins are available:
+## Visão geral
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+O projeto exibe uma página de portfólio com:
 
-## React Compiler
+- avatar do perfil do GitHub
+- apresentação pessoal com chamada para o repositório principal
+- cards com projetos destacados
+- links externos para projetos e perfil GitHub
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Além da aplicação principal, o repositório inclui componentes reutilizáveis com stories para facilitar desenvolvimento, documentação e validação visual no Storybook.
 
-## Expanding the ESLint configuration
+## Tecnologias
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 19
+- TypeScript
+- Vite
+- Material UI
+- Storybook
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Estrutura principal
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- `src/App.tsx`: página principal do portfólio
+- `src/components/ProjectCard.tsx`: card reutilizável para projetos
+- `src/components/ProjectCard.stories.tsx`: story do componente de projeto
+- `src/stories/`: exemplos e componentes base usados pelo Storybook
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Como executar
+
+### Instalação
+
+```bash
+npm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Aplicação
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run dev
 ```
+
+### Build de produção
+
+```bash
+npm run build
+```
+
+### Visualização local da build
+
+```bash
+npm run preview
+```
+
+## Storybook
+
+Para abrir o ambiente de documentação dos componentes:
+
+```bash
+npm run storybook
+```
+
+Para gerar a versão estática do Storybook:
+
+```bash
+npm run build-storybook
+```
+
+## Scripts disponíveis
+
+- `npm run dev`: inicia a aplicação em modo desenvolvimento
+- `npm run build`: gera a build de produção
+- `npm run preview`: serve a build localmente
+- `npm run lint`: executa a análise estática do código
+- `npm run storybook`: inicia o Storybook em modo desenvolvimento
+- `npm run build-storybook`: gera a build estática do Storybook
+
+## Conteúdo exibido
+
+O layout principal apresenta o nome do autor, uma breve descrição do portfólio e uma lista de projetos em destaque, cada um com título, descrição e link externo.
+
+## Observação
+
+Os textos, avatar e links da aplicação estão configurados para o perfil de Bernardo Duarte e podem ser ajustados diretamente em `src/App.tsx`.
