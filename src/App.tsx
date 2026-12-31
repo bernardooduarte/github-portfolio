@@ -1,88 +1,43 @@
-import {
-  AppBar,
-  Avatar,
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Container,
-  Grid,
-  Stack,
-  Toolbar,
-  Typography,
-} from "@mui/material";
 import GitHubIcon from "@mui/icons-material/GitHub";
+import { Avatar, Box, Button, Container, Grid, Stack, Typography } from "@mui/material";
 
-const projects = [
-  {
-    title: "BOP Mini Demo",
-    description: "Demo de Testes no BOP",
-    link: "https://github.com/bernardooduarte/bop-mini-demo",
-  },
-  {
-    title: "MUI Demo App",
-    description: "Demo de Material UI com React",
-    link: "https://github.com/bernardooduarte/mui-demo",
-  },
-];
+import { ProjectCard } from "./components/ProjectCard";
+import { projects } from "./projects";
 
 export default function App() {
   return (
-    <Box>
-      <AppBar position="static">
-        <Toolbar>
-          <Typography variant="h6">Bernardo Duarte</Typography>
-        </Toolbar>
-      </AppBar>
-
-      <Container sx={{ py: 8 }}>
-        <Stack spacing={3} sx={{ alignItems: "center", textAlign: "center" }}>
-          <Avatar
-            src="https://github.com/bernardooduarte.png"
-            sx={{ width: 120, height: 120 }}
-          />
-
+    <Container component="main" sx={{ py: 8 }}>
+      <Stack direction={{ xs: "column", sm: "row" }} spacing={3} sx={{ alignItems: { sm: "center" } }}>
+        <Avatar
+          src="https://github.com/bernardooduarte.png"
+          alt="Foto de Bernardo Duarte"
+          sx={{ width: 96, height: 96 }}
+        />
+        <Box>
           <Typography variant="h3" component="h1">
-            Meu Portfólio GitHub
+            Bernardo Duarte
           </Typography>
-
-          <Typography
-            variant="h6"
-            color="text.secondary"
-            sx={{ maxWidth: "600px" }}
-          >
-            Desenvolvedor criando projetos com React, Material UI, Storybook,
-            GitHub e Vercel.
+          <Typography color="text.secondary" sx={{ my: 1 }}>
+            Desenvolvedor full stack e estudante de Sistemas de Informação no IF Sudeste MG.
           </Typography>
-
           <Button
-            variant="contained"
             startIcon={<GitHubIcon />}
             href="https://github.com/bernardooduarte"
             target="_blank"
+            rel="noreferrer"
           >
-            Ver GitHub
+            GitHub
           </Button>
-        </Stack>
+        </Box>
+      </Stack>
 
-        <Grid container spacing={3} sx={{ mt: 6 }}>
-          {projects.map((project) => (
-            <Grid size={{ xs: 12, md: 6 }} key={project.title}>
-              <Card>
-                <CardContent>
-                  <Typography variant="h5">{project.title}</Typography>
-                  <Typography color="text.secondary" sx={{ my: 2 }}>
-                    {project.description}
-                  </Typography>
-                  <Button href={project.link} target="_blank">
-                    Ver projeto
-                  </Button>
-                </CardContent>
-              </Card>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-    </Box>
+      <Grid container spacing={3} sx={{ mt: 5 }}>
+        {projects.map((project) => (
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={project.title}>
+            <ProjectCard {...project} />
+          </Grid>
+        ))}
+      </Grid>
+    </Container>
   );
 }
